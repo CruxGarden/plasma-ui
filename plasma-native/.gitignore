@@ -1,0 +1,5 @@
+/build*/
+/stage/
+/captures/
+*.log
+/preview/

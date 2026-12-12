@@ -1,0 +1,2 @@
+@PACKAGE_INIT@
+set_and_check(PlasmaNative_QML_IMPORT_PATH "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_LIBDIR@/qml")

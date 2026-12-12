@@ -1,0 +1,40 @@
+name: Plasma Native
+on:
+  pull_request:
+    paths:
+      [
+        "plasma-native/**",
+        "src/**",
+        "package.json",
+        ".github/workflows/plasma-native.yml",
+      ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci && npm run verify
+      - run: npm --prefix plasma-native/web run build
+      - name: Install Qt into the runner's temporary directory
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install aqtinstall ninja cmake
+          "$RUNNER_TEMP/venv/bin/aqt" install-qt mac desktop 6.9.3 clang_64 -O "$RUNNER_TEMP/sdk" -m qtmultimedia qtshadertools --archives qtbase qtdeclarative qtsvg qttools qttranslations
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          echo "CMAKE_PREFIX_PATH=$RUNNER_TEMP/sdk/6.9.3/macos" >> "$GITHUB_ENV"
+      - name: Build and test QML, then check the installed module
+        working-directory: plasma-native
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 3
+          ctest --test-dir build --output-on-failure
+          cmake --install build --prefix "$PWD/stage"
+          QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software ./build/plasma-tests -import "$PWD/stage/lib/qml" -input tests/qml
