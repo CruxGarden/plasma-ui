@@ -1,0 +1,80 @@
+{
+  "720p-plasma": {
+    "mean": 0.0,
+    "p99": 0.0,
+    "max": 0,
+    "aboveOne": 0
+  },
+  "1080p-plasma": {
+    "mean": 0.0,
+    "p99": 0.0,
+    "max": 0,
+    "aboveOne": 0
+  },
+  "1080p-16-plasma": {
+    "mean": 1.6e-07,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  },
+  "1080p-16-frost-plasma": {
+    "mean": 2.122e-05,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  },
+  "720p-16-frost-plasma": {
+    "mean": 7.161e-05,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  },
+  "540p-16-plasma": {
+    "mean": 1.93e-06,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  },
+  "cap-plasma": {
+    "mean": 2.6e-07,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  },
+  "1080p-crystal": {
+    "mean": 1.13e-06,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  },
+  "1080p-metal": {
+    "mean": 1.45e-06,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  },
+  "1080p-mercury": {
+    "mean": 4.8e-07,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  },
+  "1080p-wood": {
+    "mean": 3.2e-07,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  },
+  "1080p-stone": {
+    "mean": 8.2e-06,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  },
+  "1080p-cloud": {
+    "mean": 6.4e-07,
+    "p99": 0.0,
+    "max": 1,
+    "aboveOne": 0
+  }
+}

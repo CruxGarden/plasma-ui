@@ -1,0 +1,4 @@
+numpy>=1.26
+Pillow>=10
+psutil>=5.9
+imageio-ffmpeg>=0.5

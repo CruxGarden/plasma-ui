@@ -1,0 +1,202 @@
+{
+  "plasma": {
+    "mean": 0.0,
+    "changedChannels": 0,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+  },
+  "crystal": {
+    "mean": 4e-06,
+    "changedChannels": 11,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "metal": {
+    "mean": 3.6e-06,
+    "changedChannels": 10,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "mercury": {
+    "mean": 1.12e-05,
+    "changedChannels": 15,
+    "aboveOne": 3,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 7
+  },
+  "wood": {
+    "mean": 1.4e-06,
+    "changedChannels": 4,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "stone": {
+    "mean": 2.82e-05,
+    "changedChannels": 78,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "cloud": {
+    "mean": 5.1e-06,
+    "changedChannels": 14,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "optics": {
+    "mean": 2.9e-06,
+    "changedChannels": 8,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "brushed": {
+    "mean": 9.58e-05,
+    "changedChannels": 265,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "disabled": {
+    "mean": 0.0,
+    "changedChannels": 0,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+  },
+  "moving": {
+    "mean": 9.44e-05,
+    "changedChannels": 261,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "overlay": {
+    "mean": 4e-06,
+    "changedChannels": 11,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "canvas": {
+    "mean": 1.4e-06,
+    "changedChannels": 4,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "custom": {
+    "mean": 0.0,
+    "changedChannels": 0,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+  },
+  "aurora": {
+    "mean": 0.0,
+    "changedChannels": 0,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+  },
+  "ember": {
+    "mean": 0.0,
+    "changedChannels": 0,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+  },
+  "blur-limit": {
+    "mean": 0.0,
+    "changedChannels": 0,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+  },
+  "opaque": {
+    "mean": 0.0,
+    "changedChannels": 0,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+  },
+  "solid": {
+    "mean": 7e-07,
+    "changedChannels": 2,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "shine": {
+    "mean": 0.0,
+    "changedChannels": 0,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+  },
+  "mirror": {
+    "mean": 8e-06,
+    "changedChannels": 22,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "matte": {
+    "mean": 0.0001237,
+    "changedChannels": 342,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "spread": {
+    "mean": 5.4e-06,
+    "changedChannels": 15,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "still": {
+    "mean": 4e-07,
+    "changedChannels": 1,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 1
+  },
+  "offset": {
+    "mean": 0.0,
+    "changedChannels": 0,
+    "aboveOne": 0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "width": 640,
+  "height": 360,
+  "boxes": [
+    [40, 40, 250, 140],
+    [290, 40, 160, 140],
+    [68, 188, 260, 112],
+    [378, 145, 215, 160]
+  ],
+  "cases": [
+    {
+      "material": "plasma",
+      "passes": 24
+    },
+    {
+      "material": "crystal",
+      "passes": 36
+    },
+    {
+      "material": "metal",
+      "passes": 36
+    },
+    {
+      "material": "mercury",
+      "passes": 24
+    },
+    {
+      "material": "wood",
+      "passes": 24
+    },
+    {
+      "material": "stone",
+      "passes": 24
+    },
+    {
+      "material": "cloud",
+      "passes": 24
+    },
+    {
+      "material": "plasma",
+      "name": "optics",
+      "settings": {
+        "frost": 0.65,
+        "tint": "#cff",
+        "tintOpacity": 0.23,
+        "backgroundBlur": 8,
+        "edge": 6,
+        "tension": 0.7,
+        "flow": 0.6,
+        "rimColor": "tint",
+        "thickness": 32
+      },
+      "passes": 50
+    },
+    {
+      "material": "metal",
+      "name": "brushed",
+      "settings": {
+        "roughness": 0.85,
+        "anisotropy": 1,
+        "lightDir": [0.6, 0.3, 0.7],
+        "rimColor": "#8cf",
+        "edgeScale": 0.04,
+        "edgeSharpness": 0.8
+      },
+      "passes": 36
+    },
+    {
+      "material": "plasma",
+      "name": "disabled",
+      "settings": {
+        "elevation": 0,
+        "glow": 0,
+        "grain": 0,
+        "wash": 0,
+        "shimmer": 0,
+        "highlight": 0,
+        "rim": 0,
+        "edgeLine": 0,
+        "dispersion": 0,
+        "refraction": 0,
+        "smoothness": 0
+      },
+      "passes": 18
+    },
+    {
+      "material": "plasma",
+      "name": "moving",
+      "steps": 12,
+      "passes": 24
+    },
+    {
+      "material": "crystal",
+      "name": "overlay",
+      "settings": {
+        "ground": "clear",
+        "tintOpacity": 0.3
+      },
+      "passes": 42
+    },
+    {
+      "material": "plasma",
+      "name": "canvas",
+      "bars": true,
+      "passes": 24
+    },
+    {
+      "material": "plasma",
+      "name": "custom",
+      "settings": {
+        "mood": {
+          "colors": ["#abc", "#004455", "#8f8"],
+          "blend": 16,
+          "spring": {
+            "stiffness": 170,
+            "damping": 16
+          }
+        },
+        "theme": "light"
+      },
+      "passes": 24
+    },
+    {
+      "material": "plasma",
+      "name": "aurora",
+      "settings": {
+        "mood": "aurora"
+      },
+      "passes": 24
+    },
+    {
+      "material": "plasma",
+      "name": "ember",
+      "settings": {
+        "mood": "ember"
+      },
+      "passes": 24
+    },
+    {
+      "material": "plasma",
+      "name": "blur-limit",
+      "settings": {
+        "backgroundBlur": 40,
+        "frost": 1,
+        "tintOpacity": 0.5,
+        "tint": "#90e1ff",
+        "smoothness": 2
+      },
+      "passes": 50
+    },
+    {
+      "material": "plasma",
+      "name": "opaque",
+      "settings": {
+        "tintOpacity": 1,
+        "tint": "#e993ab",
+        "edgeLine": 0,
+        "rim": 0,
+        "glow": 0
+      },
+      "passes": 30
+    },
+    {
+      "material": "plasma",
+      "name": "solid",
+      "settings": {
+        "backgroundColor": "#355686",
+        "solidBackground": true,
+        "ambientDrops": true
+      },
+      "passes": 24
+    },
+    {
+      "material": "plasma",
+      "name": "shine",
+      "settings": {
+        "refraction": 2,
+        "dispersion": 2,
+        "rim": 2,
+        "rimWidth": 2,
+        "glow": 2,
+        "grain": 2,
+        "wash": 2,
+        "shimmer": 2,
+        "shimmerSpeed": 2,
+        "edgeLine": 2,
+        "highlight": 2
+      },
+      "passes": 24
+    },
+    {
+      "material": "metal",
+      "name": "mirror",
+      "settings": {
+        "roughness": 0,
+        "edge": 8,
+        "edgeScale": 0.08,
+        "edgeSharpness": 1,
+        "thickness": 1,
+        "tension": 1
+      },
+      "passes": 36
+    },
+    {
+      "material": "metal",
+      "name": "matte",
+      "settings": {
+        "roughness": 1,
+        "anisotropy": 1,
+        "thickness": 48,
+        "lightDir": [0.5, -0.25, 0.65]
+      },
+      "passes": 36
+    },
+    {
+      "material": "plasma",
+      "name": "spread",
+      "steps": 8,
+      "pulse": [160, 90, 0.8],
+      "settings": {
+        "viscosity": 0,
+        "stretch": 1.75,
+        "flow": 1
+      },
+      "passes": 24
+    },
+    {
+      "material": "plasma",
+      "name": "still",
+      "steps": 8,
+      "settings": {
+        "viscosity": 1,
+        "stretch": 0,
+        "flow": 0,
+        "blend": 1,
+        "radius": 0
+      },
+      "passes": 24
+    },
+    {
+      "material": "plasma",
+      "name": "offset",
+      "steps": 4,
+      "settings": {
+        "viscosity": 0.8,
+        "stretch": 0.4,
+        "elevation": 1,
+        "blend": 70
+      },
+      "passes": 24
+    }
+  ]
+}
