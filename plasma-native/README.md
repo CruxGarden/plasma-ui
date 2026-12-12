@@ -2,7 +2,9 @@
 
 **Crux.Plasma 1.0** is an experimental Qt Quick module for the shared liquid surfaces in Plasma UI 0.8.0. It builds the original seven material shaders from the sibling React implementation. The module, three example windows and tests run independently of the Crux Garden desktop app.
 
-[Portrait gallery · 21 seconds](evidence/gallery.mp4) · [Interactive lab recording · 13 seconds](evidence/playground.mp4) · [Desktop screenshots](evidence/desktop.png)
+[Desktop screenshots](evidence/desktop.png) · [Pearl panel](evidence/pearl.png)
+
+Keep rendered videos local. To reproduce the gallery and playground recordings after building, run `python3 tools/preview.py` with `imageio-ffmpeg` installed. The script writes to the ignored `preview/` directory.
 
 ![Plasma, crystal, metal, mercury, wood, stone and cloud in the native gallery](evidence/materials.png)
 
@@ -18,7 +20,7 @@ Pearl is an opt-in native finish used to study that direction. The Crux Garden p
 
 ## Pearl rim study
 
-[Panel in motion](evidence/pearl.mp4) · [Original left, Pearl right](evidence/pearl-comparison.png) · [Still](evidence/pearl.png)
+[Original left, Pearl right](evidence/pearl-comparison.png) · [Still](evidence/pearl.png)
 
 Set `rimColor: "pearl"` on a native PlasmaProvider using the plasma material. The rim follows the normal of the fused shape, carrying mint across its crown and violet underneath. `pearlTint` supplies the base color and `pearlescence` sets the spectral contribution from 0 to 1. The study uses 0.30. The existing rim, rimWidth, highlight, edgeLine and shimmer controls still apply. Set shimmerSpeed to zero to freeze the traveling reflection. Reduced motion freezes it automatically.
 

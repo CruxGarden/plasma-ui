@@ -5,3 +5,11 @@
 /preview/
 
 __pycache__/
+
+# Keep generated movies and animated previews local.
+*.mp4
+*.mov
+*.m4v
+*.webm
+/evidence/**/*.webp
+/evidence/**/*.gif
