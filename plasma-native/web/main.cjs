@@ -12,7 +12,10 @@ app
       width: bench ? bench.width : capture ? spec.width : 1280,
       height: bench ? bench.height : capture ? spec.height : 720,
       useContentSize: true,
+      show: !bench?.batch,
+      enableLargerThanScreen: !!bench?.batch,
       webPreferences: {
+        backgroundThrottling: !bench?.batch,
         contextIsolation: true,
         nodeIntegration: false,
         sandbox: true,
@@ -27,6 +30,7 @@ app
       const data = await wc.executeJavaScript(
         "window.benchmark(" + JSON.stringify(bench) + ")",
       );
+      if (bench.batch) await new Promise((resolve) => setTimeout(resolve, 100));
       console.log("BENCH_DATA " + JSON.stringify(data));
       app.quit();
       return;

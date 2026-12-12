@@ -5,6 +5,7 @@ import {
   Plasma,
   usePlasmaRuntime,
 } from "@cruxgarden/plasma-ui";
+import { stress } from "./stress.jsx";
 import spec from "../tests/scenes.json";
 export function capture(root) {
   let id = 0;
@@ -102,7 +103,8 @@ export function capture(root) {
   };
 }
 export function benchmark(root) {
-  window.benchmark = (spec) =>
+  window.benchmark = (spec) => (spec.batch ? stress(root, spec) : paced(spec));
+  const paced = (spec) =>
     new Promise((resolve, reject) => {
       const samples = [];
       let first, previous;

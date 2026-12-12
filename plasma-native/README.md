@@ -125,7 +125,7 @@ python3 tools/pixels.py build/captures
 python3 tools/preview.py
 ```
 
-The renderer comparison requires the GL tests enabled, a common display scale and matching physical frame sizes. Review the GPU names in the logs. Run `(cd web && npm start)` for the interactive web host. The preview tool drives the native windows with scripted input, captures frames via Qt and encodes silent H.264 video into preview/. The portrait clip is a desktop window sized for phone viewing. See [performance instructions](PERFORMANCE.md) for timed runs.
+The renderer comparison requires the GL tests enabled, a common display scale and matching physical frame sizes. Review the GPU names in the logs. Run `(cd web && npm start)` for the interactive web host. The preview tool drives the native windows with scripted input, captures frames via Qt and encodes silent H.264 video into preview/. The portrait clip is a desktop window sized for phone viewing. The [performance report](PERFORMANCE.md) includes the equal-work stress tests, CPU and device GPU measurements at 60 updates per second, and the earlier windowed callback runs.
 
 ### License
 

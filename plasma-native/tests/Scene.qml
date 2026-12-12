@@ -32,7 +32,9 @@ Window {
         }
     }
     function refresh() {
-        layerItem.item.snapshot(0);
+        // The live layer is now ready. Repaint the same frozen scene without
+        // resampling the desktop pointer or advancing per-frame interpolation.
+        layerItem.item.canvasItem.update();
     }
     Rectangle {
         id: bars
