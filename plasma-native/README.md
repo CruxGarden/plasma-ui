@@ -127,6 +127,12 @@ python3 tools/preview.py
 
 The renderer comparison requires the GL tests enabled, a common display scale and matching physical frame sizes. Review the GPU names in the logs. Run `(cd web && npm start)` for the interactive web host. The preview tool drives the native windows with scripted input, captures frames via Qt and encodes silent H.264 video into preview/. The portrait clip is a desktop window sized for phone viewing. The [performance report](PERFORMANCE.md) includes the equal-work stress tests, CPU and device GPU measurements at 60 updates per second, and the earlier windowed callback runs.
 
+### Comparing Metal on Apple Silicon
+
+With the Qt kit's qsb executable available at configure time, Apple test builds add plasma-metal. It runs the Stress.qml benchmarks with a direct Metal pass graph and Qt Quick texture presentation. The interactive gallery and installable provider still use OpenGL. See the [three-host results and commands](PERFORMANCE.md) before interpreting timings.
+
+Run `python3 tools/metal_pixels.py` first to compare the complete offscreen frames for all seven materials. Then `python3 tools/stress.py --metal --repeat 3 --frames 512 --scenes 1080p 1080p-16-frost` rotates all three hosts. Run tests sequentially on the same 2× display. Batch sizes and fixed submission rates are documented in the report.
+
 ### License
 
 [MIT](LICENSE) covers this module and the pinned Plasma source. Qt and codec runtimes are separate dependencies. This repository ships no Qt or FFmpeg binaries. The tested Qt Multimedia backend reported FFmpeg 7.1.1, LGPL 2.1 or later. Before redistribution, inventory the linked libraries, plugins and codecs, select the appropriate Qt license and review notices, source availability and relinking requirements against the actual bundle. See [Qt licensing](https://doc.qt.io/qt-6/licensing.html), [Qt's LGPL obligations](https://www.qt.io/development/open-source-lgpl-obligations) and [Qt Multimedia](https://doc.qt.io/qt-6/qtmultimedia-index.html). Distribution review remains open.

@@ -1,4 +1,69 @@
-# Plasma performance on Apple M3 Pro
+# Direct Metal comparison on Apple M3 Pro
+
+**Qt Metal finished the 1080p Plasma scenes first in every trial.** The lead over Electron was about 8% with four surfaces and 10% with 16 surfaces, frost, tint and blur. The ranking reversed at 720p with all three effects. On that workload Qt Metal took 42% longer per frame than Electron. These are mean elapsed time differences, using Electron as the denominator.
+
+For machines short on RAM or CPU, native remains promising. These measurements cover rendering hosts with synthetic content. A complete editor will have additional costs. At a fixed 60 updates per second the new Metal fixture used 43–58% less process CPU time than Electron. At 1080p with effects, that saves 1.67 CPU ms per update, about 10% of one core. No test here establishes minimum hardware or a general advantage on integrated GPUs.
+
+[Phone-size comparison chart](evidence/metal.png) · [Metal pixel results](evidence/metal-pixels.json)
+
+## Three hosts, December 11, 2026
+
+The columns below always read **Qt Metal / Qt OpenGL / Electron WebGL2**. Electron uses ANGLE Metal on this Mac. All three use the same M3 Pro, matched effect resolution, frame count, 16 ms animation steps, shape motion and shader equations. The basic scene has four panels and 24 drawing passes. The heavy scene has 16 panels, frost 0.65, tint opacity 0.23, background blur 8 and 50 passes.
+
+### Throughput
+
+Each trial rendered 512 frames after 48 warm-up frames. The harness waited for a pixel read every 16 frames. CPU time sums work across host processes. It can overlap with GPU execution. Three trials rotated host order so each engine ran first, second and third. [Raw batch measurements](evidence/three-batch.jsonl) include the duration of every batch.
+
+| Scene | Mean ms per frame | CPU ms per frame | Metal field GPU ms |
+| --- | ---: | ---: | ---: |
+| 1080p · 4 surfaces | 2.15 / 2.65 / 2.34 | 0.51 / 0.92 / 0.75 | 1.62 |
+| 1080p · 16 + effects | 3.88 / 4.69 / 4.33 | 1.11 / 1.84 / 1.49 | 2.95 |
+| 720p · 16 + effects | 2.61 / 1.96 / 1.84 | 1.09 / 1.46 / 1.21 | 1.69 |
+
+The Metal column at right uses GPUStartTime and GPUEndTime on the Metal field command buffer only. It excludes the subsequent Qt composition and CPU reads. There is no equivalent command buffer timing in the other hosts. In the heavy Metal scene, reducing resolution lowered the field time from 2.95 to 1.69 ms. The total remained 2.61 ms at 720p. Profile submission, queueing, composition and GPU clock behavior before attributing the difference to a specific cause.
+
+### CPU and device utilization at 60 updates per second
+
+Each trial submitted 240 frames, flushing or committing each update and checking completion every 60 frames. The clocks use a native timer or a JavaScript timer, so scheduling overhead is included. GPU percentages are medians across samples of the **whole device** from IOAccelerator. Other processes and clock changes affect them. A percentage is neither an app-specific GPU counter nor a power measurement. [Raw paced measurements](evidence/three-paced.jsonl)
+
+| Scene | CPU ms per update | Median device GPU use |
+| --- | ---: | ---: |
+| 1080p · 4 surfaces | 1.34 / 1.65 / 3.17 | 46% / 47% / 47% |
+| 1080p · 16 + effects | 2.20 / 2.52 / 3.87 | 53% / 50% / 57% |
+
+A separate [memory run](evidence/three-memory.jsonl) used the 1080p heavy scene for 180 updates at 60 per second per host per trial. The median sum of resident process sizes was **86 / 93 / 466 MiB** in the same order. The sampler polls the host and descendants approximately every 100 ms. Shared pages can be counted more than once, particularly in Chromium. This is neither private memory nor an estimate of total GPU allocations.
+
+### Blocking on every frame
+
+The separate [synchronous test](evidence/three-single.jsonl) completed 240 frames per trial with one GPU wait and one pixel read per frame. The p95 pools 720 frame intervals per engine and scene. It includes synchronization and host-specific readback costs. This experiment measures offscreen frame completion. It cannot tell us when pixels reached the display.
+
+| Scene | Mean ms per frame | p95 ms per frame |
+| --- | ---: | ---: |
+| 1080p · 4 surfaces | 2.16 / 3.12 / 2.90 | 2.66 / 3.68 / 3.50 |
+| 1080p · 16 + effects | 3.93 / 5.40 / 4.94 | 4.50 / 5.97 / 5.50 |
+
+## Scope and reproducibility
+
+The [Metal test target](tests/metal/stress.mm) runs the same Stress.qml model and geometry helper as Qt OpenGL. Qt Shader Baker converts the five fragment stages from the pinned desktop GLSL to Metal Shading Language. The [generator](tools/metal.mjs) packages uniforms into fixed 16-byte slots and derives texture bindings from the emitted MSL. Metal compiles this code at runtime using its default math settings. The [field encoder](tests/metal/metal_field.h) uses RGBA8 color, half-float intermediate textures, both tint attachments and the same conditional pass schedule. Qt Quick samples the resulting texture on the same Metal command queue. Command buffers are drained before reading results.
+
+This is a benchmark implementation for the fixed Stress.qml scenes. The production QML module, controls, live sources and interactive demos still use the OpenGL path. The Metal model runs separately from its Qt presentation node. OpenGL uses the existing QQuickFramebufferObject integration and extra blit. Electron reads its canvas before browser window composition. Differences include the respective integrations and drivers. This comparison cannot isolate the graphics API alone.
+
+The final [13 full-frame comparisons](evidence/metal-pixels.json) cover the seven Plasma stress layouts and six other materials after 32 deterministic steps. All RGB channels were within one 8-bit level. All nine final pixel probes matched exactly in each timed group. An initial Mercury check exposed uninitialized blur textures sampled by its reflection path. The harness now clears the optional textures once on the first warm-up frame. The timings above cover the Plasma material only. The throughput, pacing and blocking runs preceded this initialization change. The memory run and final image checks used the updated build. No measured pass was removed.
+
+On the local 2× display, with the [README builds](README.md) complete and the Qt kit's bin directory on PATH, run these commands sequentially. The Apple test target requires Qt Shader Baker (qsb) and a Metal device. No system SDK installation or production renderer switch is part of the benchmark.
+
+```sh
+cmake --build build --parallel
+python3 tools/metal_pixels.py
+python3 tools/stress.py --metal --repeat 3 --frames 512 --scenes 1080p 1080p-16-frost 720p-16-frost --out build/three-batch.jsonl
+python3 tools/stress.py --metal --repeat 3 --rate 60 --batch 60 --frames 240 --scenes 1080p 1080p-16-frost --out build/three-paced.jsonl
+python3 tools/stress.py --metal --repeat 3 --batch 1 --frames 240 --scenes 1080p 1080p-16-frost --out build/three-single.jsonl
+python3 tools/stress.py --metal --repeat 3 --rate 60 --batch 60 --frames 180 --scenes 1080p-16-frost --out build/three-memory.jsonl
+```
+
+---
+
+## Earlier two-host comparison on Apple M3 Pro
 
 **Qt used 37–51% less CPU time at 60 updates per second on this Mac. Electron finished queued frames faster.** With both engines rendering the same moving surfaces, Qt OpenGL took 8–19% longer per frame than Electron WebGL2 through ANGLE Metal across seven queued workloads. This result applies to the current rendering paths on the 18-GPU-core M3 Pro. A different Qt backend, driver or integrated GPU could change the ranking.
 

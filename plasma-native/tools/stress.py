@@ -60,10 +60,17 @@ def run(host, spec):
         idle.append(gpu())
     tracking = threading.Event()
     usage = []
+    rss = []
 
     def monitor():
         while not tracking.wait(0.1):
             usage.append(gpu())
+            if not tracking.is_set():
+                try:
+                    tree = [root, *root.children(recursive=True)]
+                    rss.append(sum(p.memory_info().rss for p in tree) / 1048576)
+                except psutil.NoSuchProcess:
+                    pass
 
     log = []
     data = None
@@ -118,6 +125,7 @@ def run(host, spec):
         wallSeconds=elapsed,
         gpuBefore=idle,
         gpuDuring=usage,
+        processTreeRssMiB=rss,
         batchMs=[round(x, 4) for x in values],
     )
     return data
@@ -125,6 +133,9 @@ def run(host, spec):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--metal", action="store_true", help="Include the Qt Metal benchmark on macOS"
+    )
     parser.add_argument("--repeat", type=int, default=2)
     parser.add_argument(
         "--rate",
@@ -138,6 +149,10 @@ def main():
     parser.add_argument("--scenes", nargs="+", choices=scenes, default=list(scenes))
     parser.add_argument("--out", default="build/stress.jsonl")
     args = parser.parse_args()
+    if args.metal:
+        if not Path("build/plasma-metal").is_file():
+            parser.error("Build plasma-metal with Qt Shader Baker on macOS first")
+        hosts["metal"] = ["build/plasma-metal", *hosts["qt"][1:]]
     if args.batch < 1 or args.frames < 1 or args.frames % args.batch or args.repeat < 1:
         parser.error("Use positive counts and complete batches")
     with open(args.out, "w") as output:
@@ -159,7 +174,10 @@ def main():
                     samples=args.frames // args.batch,
                 )
                 rows = {}
-                for host in (list(hosts) if trial % 2 == 0 else list(reversed(hosts))):
+                order = list(hosts)
+                offset = trial % len(order)
+                order = order[offset:] + order[:offset]
+                for host in order:
                     row = rows[host] = run(host, spec)
                     print(
                         name,
@@ -171,14 +189,17 @@ def main():
                         row["gpuDuring"][:8],
                         flush=True,
                     )
-                a, b = [rows[host]["pixels"] for host in hosts]
+                a = rows["qt"]["pixels"]
                 delta = max(
                     abs(x - y)
-                    for u, v in zip(a, b, strict=True)
+                    for host in order
+                    for u, v in zip(a, rows[host]["pixels"], strict=True)
                     for x, y in zip(u, v, strict=True)
                 )
                 if delta > 10 or len(a) != 9 or len(set(map(tuple, a))) < 2:
-                    raise RuntimeError(f"{name} final probes disagree: {a} vs {b}")
+                    raise RuntimeError(
+                        f"{name} final probes invalid, maximum error {delta}"
+                    )
                 print(
                     json.dumps(
                         dict(

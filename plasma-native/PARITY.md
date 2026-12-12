@@ -2,6 +2,10 @@
 
 **Local result, December 11, 2026.** The Release build and installed Crux.Plasma plugin run on the Apple M3 Pro. A clean second build reproduced the same frame statistics. Broader release qualification remains open.
 
+## Metal comparison
+
+The separate test executable runs the stress layouts through Qt Quick and direct Metal. [All 13 paired frames](evidence/metal-pixels.json) stayed within one RGB level of the OpenGL reference, including all seven materials. Mercury samples optional blur textures even in a scene without frost. Clear these textures before the first frame. The Metal benchmark has no interactive controls, live sources or deployment target. See the [three-host comparison](PERFORMANCE.md) for its scope.
+
 ## Matched frames
 
 [Scene definitions](tests/scenes.json) drive [Qt](tests/Scene.qml) and [React in Electron](web/capture.jsx) with the same boxes, clock steps, settings, motion and pulses. The native test captures the window and checks the expected pass count. The reference reads the actual WebGL canvas in the render task, flattening transparency over the same window color. [The comparison](tools/pixels.py) converts tagged images to sRGB, checks dimensions and rejects flat captures. All 25 scenes rendered at 1280 × 720 physical pixels on a 2× display. Each frame contains 2,764,800 RGB channel samples.

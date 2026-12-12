@@ -127,6 +127,9 @@ int main(int argc, char **argv) {
     pixels.append(QVariant(read(
         i * size.width() / 5, size.height() * 2 - i * size.height() / 5 - 1)));
   result["pixels"] = pixels;
+  if (qEnvironmentVariableIsSet("PLASMA_FRAME") &&
+      !fbo.toImage().save(qEnvironmentVariable("PLASMA_FRAME")))
+    return 10;
   if (gl->glGetError() != GL_NO_ERROR)
     return 9;
   qInfo().noquote() << "BENCH_DATA"

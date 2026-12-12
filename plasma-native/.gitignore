@@ -3,3 +3,5 @@
 /captures/
 *.log
 /preview/
+
+__pycache__/
