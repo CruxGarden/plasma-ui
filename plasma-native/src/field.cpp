@@ -625,13 +625,15 @@ public:
       f("uDisp", num("dispersion", 1));
       f("uRim", num("rim", 1));
       auto rc = str("rimColor", "iridescent");
-      f("uRimMode", rc == "iridescent" ? 0 : rc == "tint" ? 2 : 1);
-      comp->setUniformValue("uRimColor", rgb(rc));
+      const bool pearl = rc == "pearl" && mat == 0;
+      f("uRimMode", pearl ? 3 : rc == "iridescent" ? 0 : rc == "tint" ? 2 : 1);
+      comp->setUniformValue("uRimColor", rgb(pearl ? str("pearlTint", "#9ff3e4") : rc));
+      f("uPearlescence", num("pearlescence", .30));
       f("uRimWidth", num("rimWidth", 1));
       f("uSpec", num("highlight", 1));
       f("uHair", num("edgeLine", 1));
       f("uShim", num("shimmer", 1));
-      f("uShimSp", num("shimmerSpeed", 1));
+      f("uShimSp", pearl && flag("reducedMotion") ? 0 : num("shimmerSpeed", 1));
       f("uGlow", num("glow", 1));
       f("uWash", num("wash", 1));
       f("uGrain", num("grain", 1));

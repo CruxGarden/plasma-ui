@@ -66,6 +66,26 @@ TestCase {
         field.maxSurfaces = 16;
         tryVerify(() => field.supported && field.diagnostics.budget === 16);
     }
+    function test_pearl() {
+        field.paused = true;
+        field.solidBackground = true;
+        field.backgroundColor = "black";
+        field.rimColor = "pearl";
+        field.rimWidth = 1.4;
+        field.shimmer = field.highlight = field.edgeLine = field.glow = 0;
+        field.pearlTint = "#ff0000";
+        field.pearlescence = 0;
+        field.snapshot(0);
+        tryVerify(() => pixel(200, 111).r > pixel(200, 111).g + .12);
+        field.pearlescence = .3;
+        field.snapshot(0);
+        tryVerify(() => pixel(200, 111).g > pixel(200, 111).r + .06);
+        verify(pixel(200, 188).b > pixel(200, 188).g);
+        field.rim = 0;
+        field.snapshot(0);
+        tryVerify(() => pixel(200, 111).g < .1);
+        compare(field.diagnostics.passes, 24);
+    }
     function test_images() {
         for (let url of [localImage, inlineImage, remoteImage]) {
             field.imageSource = url;

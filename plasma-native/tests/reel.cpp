@@ -10,19 +10,30 @@
 #include <cmath>
 
 static bool record(const QDir &source, const QDir &out, const QString &ffmpeg,
-                   bool portrait, bool stills) {
+                   bool portrait, bool stills, const QString &finish = {}) {
+  const bool panel = !finish.isEmpty();
   QQmlApplicationEngine engine;
   engine.addImportPath(QCoreApplication::applicationDirPath() + "/qml");
-  engine.setInitialProperties({{"manualClock", true}});
-  engine.load(QUrl::fromLocalFile(
-      source.absoluteFilePath(portrait ? "Gallery.qml" : "Main.qml")));
+  QVariantMap initial{{"manualClock", true}};
+  if (panel)
+    initial["pearl"] = finish == "pearl";
+  if (panel && qEnvironmentVariableIsSet("PLASMA_DEMO_ICON"))
+    initial["iconSource"] =
+        QUrl::fromLocalFile(qEnvironmentVariable("PLASMA_DEMO_ICON"));
+  engine.setInitialProperties(initial);
+  engine.load(
+      QUrl::fromLocalFile(source.absoluteFilePath(panel      ? "Pearl.qml"
+                                                  : portrait ? "Gallery.qml"
+                                                             : "Main.qml")));
   if (engine.rootObjects().isEmpty())
     return false;
   auto window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
   const int fps = 30;
-  const int duration = portrait ? 21 : 13;
-  const QSize size = portrait ? QSize(864, 1536) : QSize(1600, 900);
-  const auto name = portrait ? "materials" : "playground";
+  const int duration = panel ? 12 : portrait ? 21 : 13;
+  const QSize size = panel      ? QSize(1080, 1080)
+                     : portrait ? QSize(864, 1536)
+                                : QSize(1600, 900);
+  const QString name = panel ? finish : portrait ? "materials" : "playground";
   QProcess writer;
   if (!stills) {
     writer.setProcessChannelMode(QProcess::ForwardedErrorChannel);
@@ -47,7 +58,7 @@ static bool record(const QDir &source, const QDir &out, const QString &ffmpeg,
   QTest::qWait(80);
   window->grabWindow();
   for (int n = 0; n < duration * fps; n++) {
-    if (!portrait) {
+    if (!portrait && !panel) {
       if (n == 28)
         QTest::mousePress(window, Qt::LeftButton, Qt::NoModifier, {490, 285});
       if (n >= 29 && n <= 62) {
@@ -82,7 +93,9 @@ static bool record(const QDir &source, const QDir &out, const QString &ffmpeg,
     }
     QMetaObject::invokeMethod(window, "advance", Q_ARG(QVariant, 1. / fps));
     QCoreApplication::processEvents();
-    bool still = portrait ? n % 90 == 33 : n == 85 || n == 304 || n == 150;
+    bool still = panel      ? n == 32
+                 : portrait ? n % 90 == 33
+                            : n == 85 || n == 304 || n == 150;
     if (stills && !still)
       continue;
     auto frame =
@@ -92,8 +105,9 @@ static bool record(const QDir &source, const QDir &out, const QString &ffmpeg,
     if (frame.isNull() || !window->property("rendering").toBool())
       return false;
     if (still) {
-      QString filename = portrait ? QString("material-%1.png").arg(1 + n / 90)
-                                  : QString("lab-%1.png").arg(n);
+      QString filename = panel      ? finish + ".png"
+                         : portrait ? QString("material-%1.png").arg(1 + n / 90)
+                                    : QString("lab-%1.png").arg(n);
       if (!frame.save(out.filePath(filename)))
         return false;
     }
@@ -120,10 +134,17 @@ int main(int argc, char **argv) {
   QGuiApplication app(argc, argv);
   QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
   QQuickStyle::setStyle("Basic");
-  if (argc != 4)
+  if (argc != 4 && (argc != 5 || QString(argv[4]) != "--pearl"))
     return 2;
   QDir out(argv[2]);
   out.mkpath(".");
+  if (argc == 5) {
+    for (auto finish : {"pearl", "classic"})
+      if (!record(QDir(argv[1]), out, argv[3], false,
+                  QString(argv[3]) == "--stills", finish))
+        return 1;
+    return 0;
+  }
   for (bool portrait : {true, false})
     if (!record(QDir(argv[1]), out, argv[3], portrait,
                 QString(argv[3]) == "--stills"))

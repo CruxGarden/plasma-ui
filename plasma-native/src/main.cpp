@@ -17,7 +17,13 @@ int main(int argc, char **argv) {
   QQuickStyle::setStyle("Basic");
   QQmlApplicationEngine engine;
   engine.addImportPath(QCoreApplication::applicationDirPath() + "/qml");
-  engine.load(QUrl(app.arguments().contains("--gallery")
+  if (app.arguments().contains("--pearl") &&
+      qEnvironmentVariableIsSet("PLASMA_DEMO_ICON"))
+    engine.setInitialProperties(
+        {{"iconSource",
+          QUrl::fromLocalFile(qEnvironmentVariable("PLASMA_DEMO_ICON"))}});
+  engine.load(QUrl(app.arguments().contains("--pearl") ? "qrc:/plasma/Pearl.qml"
+                   : app.arguments().contains("--gallery")
                        ? "qrc:/plasma/Gallery.qml"
                        : "qrc:/plasma/Main.qml"));
   if (engine.rootObjects().isEmpty())

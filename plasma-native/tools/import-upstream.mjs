@@ -1,4 +1,4 @@
-// Retain upstream shader bodies verbatim; adapt only language/profile and Qt alpha boundary.
+// Keep the pinned material equations intact alongside the optional native Pearl rim.
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -45,6 +45,13 @@ function portable(s, composite = false) {
   if (s.includes("plasmaSmoothstep("))
     s = s.replace("#version 330 core\n", "#version 330 core\n" + helper);
   if (composite) {
+    const material = "if (uMat < .5) {";
+    const rim = "uniform vec3 uRimColor;";
+    if (s.split(material).length !== 2 || !s.includes(rim))
+      throw Error("Composite material interface changed");
+    const pearl = fs.readFileSync(new URL("../src/pearl.glsl", import.meta.url), "utf8");
+    s = s.replace(rim, rim + "\nuniform float uPearlescence;")
+      .replace(material, pearl.trimEnd() + " " + material);
     const original = "o = vec4(col * (cover / max(alpha, 1e-4)), alpha);";
     if (!s.includes(original))
       throw Error("Composite alpha expression changed");
@@ -105,6 +112,7 @@ fs.writeFileSync(
         "GLSL desktop profile",
         "defined reverse smoothstep",
         "premultiplied Qt output",
+        "optional native Pearl rim for Plasma",
         "one-level flatMap expansion for QV4",
         "springValue for pointer velocity and test clock for trajectory oracle",
       ],

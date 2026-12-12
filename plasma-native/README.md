@@ -1,12 +1,20 @@
 # Plasma Native
 
-**Crux.Plasma 1.0** is an experimental Qt Quick module for the shared liquid surfaces in Plasma UI 0.8.0. It builds the original seven material shaders from the sibling React implementation. The module, two example windows and tests run independently of the Crux Garden desktop app.
+**Crux.Plasma 1.0** is an experimental Qt Quick module for the shared liquid surfaces in Plasma UI 0.8.0. It builds the original seven material shaders from the sibling React implementation. The module, three example windows and tests run independently of the Crux Garden desktop app.
 
 [Portrait gallery · 21 seconds](evidence/gallery.mp4) · [Interactive lab recording · 13 seconds](evidence/playground.mp4) · [Desktop screenshots](evidence/desktop.png)
 
 ![Plasma, crystal, metal, mercury, wood, stone and cloud in the native gallery](evidence/materials.png)
 
 The local release build passed the 25 matched rendering fixtures on an Apple M3 Pro. See [what is verified and what remains](PARITY.md), [measurements](PERFORMANCE.md) and the [source pin](UPSTREAM.md). This is a research build.
+
+## Pearl rim study
+
+[Panel in motion](evidence/pearl.mp4) · [Original left, Pearl right](evidence/pearl-comparison.png) · [Still](evidence/pearl.png)
+
+Set `rimColor: "pearl"` on a native PlasmaProvider using the plasma material. The rim follows the normal of the fused shape, carrying mint across its crown and violet underneath. `pearlTint` supplies the base color and `pearlescence` sets the spectral contribution from 0 to 1. The study uses 0.30. The existing rim, rimWidth, highlight, edgeLine and shimmer controls still apply. Set shimmerSpeed to zero to freeze the traveling reflection. Reduced motion freezes it automatically.
+
+Run `./build/plasma-lab --pearl`. P switches finishes, Space pauses and the slider changes pearlescence. Optionally set `PLASMA_DEMO_ICON` to the absolute path of a transparent PNG. The recorded example uses the Gyro mark with Cormorant Garamond and Outfit from the Crux Garden font set. Their SIL licenses are bundled in [qml/fonts](qml/fonts). For matched captures run `./build/plasma-reel "$PWD/qml" "$PWD/build/pearl" "$(command -v ffmpeg)" --pearl`.
 
 ## Run the examples
 
@@ -78,7 +86,8 @@ One provider draws one shared field behind its children. Layout and focus belong
 | mood, theme | tidal, aurora or ember. A custom mood supplies colors (three RGB hex strings), blend and spring with stiffness and damping. Theme defaults to auto using the system palette, with light and dark overrides. |
 | radius, blend, viscosity, stretch, flow | 26, mood blend, 0.5, 1, 0. The derived spring is readable. |
 | tint, tintOpacity, frost, elevation | White, 0, 0, 0.35. Use tintOpacity for the material. Item.opacity composites the Qt item. |
-| smoothness, refraction, dispersion, rim, rimWidth, highlight, edgeLine, shimmer, shimmerSpeed, glow, wash, grain | Each defaults to 1. rimColor accepts iridescent (default), tint or a hex color. |
+| smoothness, refraction, dispersion, rim, rimWidth, highlight, edgeLine, shimmer, shimmerSpeed, glow, wash, grain | Each defaults to 1. rimColor accepts iridescent (default), pearl, tint or a hex color. |
+| pearlTint, pearlescence | The optional Pearl finish defaults to #9ff3e4 and 0.30. |
 | lightDir, roughness, anisotropy | [-0.42, -0.62, 0.66], 0.28, 0. |
 | edge, edgeScale, edgeSharpness, thickness, tension | 0, 0.01, 0, 18, 0. |
 | ground, backgroundBlur | field or clear, blur defaults to 0. For a flat background set solidBackground and backgroundColor. |

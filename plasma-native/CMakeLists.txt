@@ -12,7 +12,8 @@ set(PLASMA_UPSTREAM "${CMAKE_CURRENT_SOURCE_DIR}/.." CACHE PATH "Plasma UI 0.8.0
 file(GLOB_RECURSE inputs CONFIGURE_DEPENDS "${PLASMA_UPSTREAM}/src/*.ts" "${PLASMA_UPSTREAM}/src/*.tsx")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${inputs}
   "${PLASMA_UPSTREAM}/package.json" "${PLASMA_UPSTREAM}/LICENSE"
-  "${CMAKE_CURRENT_SOURCE_DIR}/tools/import-upstream.mjs" "${CMAKE_CURRENT_SOURCE_DIR}/upstream.lock.json")
+  "${CMAKE_CURRENT_SOURCE_DIR}/tools/import-upstream.mjs" "${CMAKE_CURRENT_SOURCE_DIR}/upstream.lock.json"
+  "${CMAKE_CURRENT_SOURCE_DIR}/src/pearl.glsl")
 set(GEN "${CMAKE_CURRENT_BINARY_DIR}/generated")
 execute_process(COMMAND "${NODE_EXECUTABLE}" --experimental-strip-types
   "${CMAKE_CURRENT_SOURCE_DIR}/tools/import-upstream.mjs" "${PLASMA_UPSTREAM}" "${GEN}"
@@ -42,7 +43,9 @@ endif()
 qt_add_executable(plasma-lab src/main.cpp)
 target_link_libraries(plasma-lab PRIVATE Qt6::Quick Qt6::QuickControls2)
 add_dependencies(plasma-lab plasmanative)
-qt_add_resources(plasma-lab examples PREFIX /plasma BASE qml FILES qml/Main.qml qml/Gallery.qml)
+qt_add_resources(plasma-lab examples PREFIX /plasma BASE qml FILES qml/Main.qml qml/Gallery.qml
+  qml/Pearl.qml qml/fonts/CormorantGaramond-Latin.ttf qml/fonts/Outfit-Regular.ttf
+  qml/fonts/CormorantGaramond-OFL.txt qml/fonts/Outfit-OFL.txt)
 set(dest "${CMAKE_INSTALL_LIBDIR}/qml/${module}")
 install(TARGETS plasmanative LIBRARY DESTINATION "${dest}" RUNTIME DESTINATION "${dest}")
 install(FILES "${importRoot}/${module}/qmldir" "${importRoot}/${module}/plasmanative.qmltypes"

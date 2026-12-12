@@ -23,6 +23,8 @@ Item {
     property real rim: 1
     property string rimColor: "iridescent"
     property real rimWidth: 1
+    property color pearlTint: "#9ff3e4"
+    property real pearlescence: .30
     property real highlight: 1
     property real edgeLine: 1
     property real shimmer: 1
@@ -259,6 +261,8 @@ Item {
             rim: rim,
             rimColor: rimColor,
             rimWidth: rimWidth,
+            pearlTint: String(pearlTint),
+            pearlescence: Math.max(0, Math.min(1, pearlescence)),
             highlight: highlight,
             edgeLine: edgeLine,
             shimmer: shimmer,
