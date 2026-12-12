@@ -8,6 +8,14 @@
 
 The local release build passed the 25 matched rendering fixtures on an Apple M3 Pro. See [what is verified and what remains](PARITY.md), [measurements](PERFORMANCE.md) and the [source pin](UPSTREAM.md). This is a research build.
 
+## Plasma in Crux Garden
+
+**Plasma is the default Mood for Crux Garden.** The [Gyro logo](https://github.com/CruxGarden/crux-garden/tree/codex/gyro-native/apps/gyro/native#crux-garden-logo) and the panel below share a visual language. Keep the glass dark and legible against a deep garden background. Let mint and violet appear as narrow reflections that follow the curved edge. The light should move gently as the surface changes shape, leaving the content steady and easy to read.
+
+The proposed MVP offers customization within Plasma. Candidate controls include tint, frost, rim intensity and motion. Keep appearance values in shared Theme Tokens and respect reduced motion. Broader Mood authoring and sharing are candidates for later releases. See the [product roadmap](https://github.com/CruxGarden/crux-garden/blob/codex/gyro-native/ROADMAP.md#plasma-mood) for scope.
+
+Pearl is an opt-in native finish used to study that direction. The Crux Garden product choice leaves the library defaults unchanged.
+
 ## Pearl rim study
 
 [Panel in motion](evidence/pearl.mp4) · [Original left, Pearl right](evidence/pearl-comparison.png) · [Still](evidence/pearl.png)
